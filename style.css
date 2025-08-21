@@ -1,0 +1,833 @@
+:root {
+  /* Cores premium */
+  --primary: #4361ee;         /* Azul elétrico */
+  --primary-dark: #3a0ca3;    /* Azul royal */
+  --primary-light: #4895ef;   /* Azul céu */
+  --secondary: #4cc9f0;       /* Turquesa */
+  --accent: #f72585;          /* Rosa vibrante */
+  --dark: #1b263b;            /* Azul petróleo */
+  --light: #f8f9fa;           /* Branco suave */
+  --success: #2ec4b6;         /* Verde água */
+  --warning: #ff9f1c;         /* Laranja */
+  --danger: #ef233c;          /* Vermelho */
+  --muted: #6c757d;           /* Cinza */
+  
+  /* Gradientes modernos */
+  --gradient-primary: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  --gradient-accent: linear-gradient(135deg, var(--accent) 0%, #b5179e 100%);
+  --gradient-glass: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.95) 100%);
+  
+  /* Tipografia premium */
+  --font-main: 'Inter', -apple-system, sans-serif;
+  --font-heading: 'Poppins', var(--font-main);
+  --font-mono: 'Roboto Mono', monospace;
+  
+  /* Espaçamento harmônico */
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  
+  /* Bordas e sombras */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.12);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,0.16);
+  --border-light: 1px solid rgba(0,0,0,0.05);
+  
+  /* Transições cinematográficas */
+  --transition-fast: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Reset moderno */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-main);
+  line-height: 1.6;
+  color: var(--dark);
+  background-color: var(--light);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* Background animado com cifrões */
+.animated-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.dollar-sign {
+  position: absolute;
+  color: rgba(16, 185, 129, 0.15);
+  font-size: 24px;
+  font-weight: bold;
+  user-select: none;
+  animation: float 15s linear infinite;
+  opacity: 0;
+}
+
+/* Configurações individuais para cada cifrão */
+.dollar-sign:nth-child(1) {
+  top: 10%;
+  left: 5%;
+  font-size: 18px;
+  animation-delay: 0s;
+  animation-duration: 20s;
+}
+
+.dollar-sign:nth-child(2) {
+  top: 25%;
+  left: 15%;
+  font-size: 22px;
+  animation-delay: 2s;
+  animation-duration: 18s;
+}
+
+.dollar-sign:nth-child(3) {
+  top: 40%;
+  left: 30%;
+  font-size: 26px;
+  animation-delay: 4s;
+  animation-duration: 22s;
+}
+
+.dollar-sign:nth-child(4) {
+  top: 60%;
+  left: 10%;
+  font-size: 20px;
+  animation-delay: 1s;
+  animation-duration: 17s;
+}
+
+.dollar-sign:nth-child(5) {
+  top: 30%;
+  left: 80%;
+  font-size: 24px;
+  animation-delay: 3s;
+  animation-duration: 25s;
+}
+
+.dollar-sign:nth-child(6) {
+  top: 70%;
+  left: 60%;
+  font-size: 28px;
+  animation-delay: 5s;
+  animation-duration: 19s;
+}
+
+.dollar-sign:nth-child(7) {
+  top: 15%;
+  left: 50%;
+  font-size: 16px;
+  animation-delay: 0.5s;
+  animation-duration: 21s;
+}
+
+.dollar-sign:nth-child(8) {
+  top: 45%;
+  left: 70%;
+  font-size: 30px;
+  animation-delay: 2.5s;
+  animation-duration: 23s;
+}
+
+.dollar-sign:nth-child(9) {
+  top: 80%;
+  left: 40%;
+  font-size: 18px;
+  animation-delay: 1.5s;
+  animation-duration: 16s;
+}
+
+.dollar-sign:nth-child(10) {
+  top: 20%;
+  left: 90%;
+  font-size: 22px;
+  animation-delay: 3.5s;
+  animation-duration: 24s;
+}
+
+/* Animação dos cifrões */
+@keyframes float {
+  0% {
+    transform: translateY(100px) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.15;
+  }
+  90% {
+    opacity: 0.15;
+  }
+  100% {
+    transform: translateY(-100vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Tipografia premium */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--dark);
+}
+
+h1 { font-size: 2.5rem; }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.75rem; }
+h4 { font-size: 1.5rem; }
+h5 { font-size: 1.25rem; }
+h6 { font-size: 1rem; }
+
+p {
+  margin-bottom: var(--space-md);
+  color: var(--muted);
+}
+
+/* Layout principal */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--space-md);
+  flex: 1;
+  position: relative;
+  z-index: 1;
+  background-color: rgba(248, 249, 250, 0.85);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+}
+
+/* Barra de navegação premium */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: var(--gradient-primary);
+  box-shadow: var(--shadow-md);
+  padding: var(--space-sm) 0;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: white;
+  text-decoration: none;
+  transition: var(--transition-fast);
+}
+
+.navbar-brand:hover {
+  transform: translateY(-2px);
+  text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.logo-icon {
+  font-size: 1.8rem;
+  margin-right: var(--space-sm);
+  color: #10B981;
+  transition: var(--transition-normal);
+}
+
+.icon-currency {
+            width: 24px;
+            height: 24px;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+
+.navbar-brand:hover .logo-icon {
+  transform: rotate(15deg);
+}
+
+/* Cards com efeito vidro */
+.card {
+  background: var(--gradient-glass);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  border: var(--border-light);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: var(--transition-normal);
+  overflow: hidden;
+  margin-bottom: var(--space-lg);
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+  border-color: rgba(255,255,255,0.3);
+}
+
+.card-header {
+  padding: var(--space-md) var(--space-lg);
+  background: var(--gradient-primary);
+  color: white;
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+.card-body {
+  padding: var(--space-lg);
+}
+
+/* Botões com efeito 3D */
+/* Botões Premium - Versão Melhorada */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-md);
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  z-index: 1;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  font-size: 0.875rem;
+}
+
+/* Efeito de brilho ao passar o mouse */
+.btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: all 0.5s ease;
+  z-index: 0;
+}
+
+.btn:hover::after {
+  left: 100%;
+}
+
+/* Botão Primário (Brand) */
+.btn-brand {
+  background: var(--gradient-primary);
+  color: white;
+  box-shadow: 0 4px 15px rgba(67, 97, 238, 0.3);
+}
+
+.btn-brand:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(67, 97, 238, 0.4);
+}
+
+/* Botão Outline */
+.btn-outline-primary {
+  background: transparent;
+  border: 2px solid var(--primary);
+  color: var(--primary);
+  box-shadow: none;
+  position: relative;
+}
+
+.btn-outline-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--gradient-primary);
+  opacity: 0;
+  transition: all 0.3s ease;
+  z-index: -1;
+}
+
+.btn-outline-primary:hover {
+  color: white;
+  border-color: transparent;
+}
+
+.btn-outline-primary:hover::before {
+  opacity: 1;
+}
+
+/* Botão Secundário (Light) */
+.btn-light {
+  background: white;
+  color: var(--primary);
+  border: 1px solid rgba(0,0,0,0.1);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.btn-light:hover {
+  background: #f8f9fa;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* Botão de Troca Especial */
+#swapCurrencies {
+  background: white;
+  color: var(--primary);
+  border: 2px solid var(--primary-light);
+  padding: 0.5rem;
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+#swapCurrencies:hover {
+  background: var(--primary-light);
+  color: white;
+  transform: rotate(180deg) scale(1.1);
+}
+
+/* Botões na Navbar */
+.navbar .btn-link {
+  color: rgba(255,255,255,0.9);
+  background: rgba(255,255,255,0.1);
+  border-radius: 50px;
+  margin: 0 0.25rem;
+  padding: 0.5rem 1rem;
+  transition: all 0.3s ease;
+  border: 1px solid transparent;
+}
+
+.navbar .btn-link:hover {
+  background: rgba(255,255,255,0.2);
+  color: white;
+  transform: translateY(-2px);
+  border-color: rgba(255,255,255,0.3);
+}
+
+/* Botão de Atualizar */
+#refreshRates {
+  position: relative;
+  padding-left: 2.5rem;
+}
+
+#refreshRates i {
+  position: absolute;
+  left: 1rem;
+  transition: transform 0.5s ease;
+}
+
+#refreshRates:hover i {
+  transform: rotate(360deg);
+}
+
+/* Botão de Limpar Histórico */
+#clearHistory {
+  background: rgba(239, 35, 60, 0.1);
+  color: var(--danger);
+}
+
+#clearHistory:hover {
+  background: var(--danger);
+  color: white;
+}
+
+/* Efeito de pressionar */
+.btn:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+/* Ícones dentro dos botões */
+.btn i {
+  margin-right: 0.5rem;
+  transition: all 0.3s ease;
+}
+
+/* Responsividade para botões */
+@media (max-width: 768px) {
+  .btn {
+    padding: 0.6rem 1rem;
+    font-size: 0.8rem;
+  }
+  
+  .navbar .btn-link {
+    padding: 0.4rem 0.8rem;
+    margin: 0.2rem;
+  }
+}
+
+/* Botão de Trocar Moedas - Estilo Aprimorado */
+#swapCurrencies {
+  background: white;
+  color: var(--primary);
+  border: 2px solid var(--primary-light);
+  padding: 0.5rem;
+  border-radius: var(--radius-md);
+  width: auto; /* Alterado para se adaptar ao conteúdo */
+  height: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  font-size: 0.8rem;
+  font-weight: 600;
+  gap: 0.5rem;
+  min-width: 100px; /* Largura mínima para melhor visualização */
+  box-shadow: 0 2px 5px rgba(67, 97, 238, 0.1);
+}
+
+#swapCurrencies i {
+  margin-right: 0;
+  transition: transform 0.3s ease;
+}
+
+#swapCurrencies:hover {
+  background: var(--primary-light);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(67, 97, 238, 0.2);
+}
+
+#swapCurrencies:hover i {
+  transform: rotate(180deg);
+}
+
+/* Botão de Converter - Estilo Aprimorado */
+/* Botão de Converter - Com Efeito de Rotação Igual ao Botão Trocar */
+#convert {
+  background: var(--gradient-primary);
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(67, 97, 238, 0.3);
+  min-width: 120px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Efeito de brilho ao passar o mouse (igual ao botão Trocar) */
+#convert::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: all 0.5s ease;
+  z-index: 0;
+}
+
+#convert:hover::after {
+  left: 100%;
+}
+
+/* Ícone com efeito de rotação (igual ao botão Trocar) */
+#convert i {
+  margin-right: 0;
+  font-size: 0.9em;
+  transition: transform 0.3s ease;
+}
+
+#convert:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(67, 97, 238, 0.4);
+}
+
+#convert:hover i {
+  transform: rotate(90deg); /* Rotação diferente para diferenciar da troca */
+}
+
+#convert:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 5px rgba(67, 97, 238, 0.3);
+}
+
+/* Ajuste para telas pequenas */
+@media (max-width: 768px) {
+  #convert {
+    font-size: 0.75rem;
+    padding: 0.6rem 1rem;
+    min-width: 100px;
+  }
+}
+
+/* Formulários elegantes */
+.form-control, .form-select {
+  border-radius: var(--radius-md);
+  padding: var(--space-sm) var(--space-md);
+  border: var(--border-light);
+  transition: var(--transition-normal);
+  background: rgba(255,255,255,0.8);
+  font-family: var(--font-main);
+}
+
+.form-control:focus, .form-select:focus {
+  outline: none;
+  border-color: var(--primary-light);
+  box-shadow: 0 0 0 3px rgba(67,97,238,0.1);
+  background: white;
+}
+
+.input-group-text {
+  background: rgba(255,255,255,0.9);
+  border: var(--border-light);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* Tabelas modernas */
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.table th {
+  background: var(--gradient-primary);
+  color: white;
+  padding: var(--space-sm) var(--space-md);
+  position: sticky;
+  top: 0;
+}
+
+.table td {
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: var(--border-light);
+  background: rgba(255,255,255,0.6);
+  transition: var(--transition-fast);
+}
+
+.table tr:hover td {
+  background: rgba(67,97,238,0.05);
+}
+
+/* Efeito de vidro para lugares de câmbio */
+.exchange-place {
+  background: rgba(255,255,255,0.8);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  margin-bottom: var(--space-md);
+  border: var(--border-light);
+  backdrop-filter: blur(8px);
+  transition: var(--transition-normal);
+  box-shadow: var(--shadow-sm);
+}
+
+.exchange-place:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  background: rgba(255,255,255,0.95);
+}
+
+/* Rodapé premium */
+footer {
+  background: linear-gradient(135deg, var(--dark), #0d1b2a);
+  color: white;
+  padding: var(--space-xl) 0;
+  margin-top: var(--space-xl);
+  position: relative;
+}
+
+footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--gradient-accent);
+}
+
+/* Efeitos especiais */
+.hover-grow {
+  transition: var(--transition-normal);
+}
+
+.hover-grow:hover {
+  transform: scale(1.03);
+}
+
+.rotate-icon {
+  transition: var(--transition-normal);
+}
+
+.rotate-icon:hover {
+  transform: rotate(180deg);
+}
+
+/* Animações */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fadeIn 0.6s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+.pulse {
+  animation: pulse 2s infinite;
+}
+
+/* Componentes específicos */
+.chart-container {
+  position: relative;
+  height: 300px;
+  width: 100%;
+}
+
+.currency-symbol {
+  min-width: 40px;
+  font-weight: bold;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Alertas modernos */
+.alert {
+  border-radius: var(--radius-md);
+  border: none;
+  padding: var(--space-md);
+  margin-bottom: var(--space-md);
+  position: relative;
+  overflow: hidden;
+}
+
+.alert::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--primary);
+}
+
+.alert-info {
+  background: rgba(67,97,238,0.1);
+}
+
+.alert-warning {
+  background: rgba(239,35,60,0.1);
+}
+
+.alert-warning::before {
+  background: var(--danger);
+}
+
+/* Responsividade */
+@media (max-width: 992px) {
+  .navbar-brand {
+    font-size: 1.25rem;
+  }
+  
+  .card {
+    margin-bottom: var(--space-md);
+  }
+  
+  .card-body {
+    padding: var(--space-md);
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --space-md: 0.75rem;
+    --space-lg: 1rem;
+  }
+  
+  .table td, .table th {
+    padding: var(--space-sm);
+  }
+}
+
+/* Modo escuro */
+[data-theme="dark"] {
+  --dark: #e9ecef;
+  --light: #1b263b;
+  --muted: #adb5bd;
+  
+  body {
+    background-color: #0d1b2a;
+  }
+  
+  .card {
+    background: rgba(30, 41, 59, 0.8);
+    color: white;
+  }
+  
+  .form-control, .form-select {
+    background: rgba(15, 23, 42, 0.7);
+    color: white;
+    border-color: rgba(255,255,255,0.1);
+  }
+  
+  .table td {
+    background: rgba(15, 23, 42, 0.6);
+    color: white;
+  }
+  
+  .exchange-place {
+    background: rgba(30, 41, 59, 0.7);
+    color: white;
+  }
+  
+  .dollar-sign {
+    color: rgba(74, 222, 128, 0.15); /* Verde mais visível no dark mode */
+  }
+  
+  .container {
+    background-color: rgba(13, 27, 42, 0.85);
+  }
+}
